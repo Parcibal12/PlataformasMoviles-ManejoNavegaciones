@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'screens/centro_comando_screen.dart';
-import 'screens/decodificador_screen.dart';
-import 'screens/inspector_screen.dart';
-import 'screens/manual_criptografia_screen.dart';
+import 'features/comando/presentation/pages/centro_comando.page.dart';
+import 'features/decodificador/presentation/pages/decodificador.page.dart';
+import 'features/inspector/presentation/pages/inspector.page.dart';
+import 'features/criptografia/presentation/pages/manual_criptografia.page.dart';
+
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
