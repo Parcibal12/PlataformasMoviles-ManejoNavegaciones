@@ -12,12 +12,16 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Manejo Navegaciones',
-      theme: ThemeData(primarySwatch: Colors.blue),
+theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: Colors.black, // Vuelve el fondo negro puro
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.black,
+          iconTheme: IconThemeData(color: Color(0xFF00FF41)),
+        ),
+      ),
       initialRoute: AppRoutes.home,
       routes: {
         AppRoutes.home: (context) => const CentroComandoScreen(),
-        AppRoutes.decodificador: (context) => const DecodificadorScreen(),
-        AppRoutes.inspector: (context) => const InspectorScreen(),
         AppRoutes.criptografia: (context) => const ManualCriptografiaScreen(),
       },
     );

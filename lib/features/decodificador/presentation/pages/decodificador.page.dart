@@ -9,7 +9,7 @@ class DecodificadorScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Inyección de Código')),
+      appBar: AppBar(title: const Text('Inyección de código')),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(20.0),
@@ -42,10 +42,22 @@ class DecodificadorScreen extends StatelessWidget {
                   side: const BorderSide(color: Color(0xFF00FF41)),
                 ),
                 onPressed: () {
-                  List<int> bytesDecodificados = base64Decode(textoSecreto);
-                  String textoLimpio = utf8.decode(bytesDecodificados);
+                  try {
+                    String textoNormalizado = textoSecreto.trim().replaceAll('\n', '').replaceAll('\r', '');
 
-                  Navigator.pop(context, ">> $textoLimpio");
+                    int paddingFaltante = textoNormalizado.length % 4;
+                    if (paddingFaltante > 0) {
+                      textoNormalizado += '=' * (4 - paddingFaltante);
+                    }
+
+                    List<int> bytesDecodificados = base64Decode(textoNormalizado);
+                    String textoLimpio = utf8.decode(bytesDecodificados);
+
+                    Navigator.pop(context, ">> $textoLimpio");
+                    
+                  } catch (e) {
+                    Navigator.pop(context, ">> [ERROR]: Formato Base64 inválido");
+                  }
                 },
               ),
             ],

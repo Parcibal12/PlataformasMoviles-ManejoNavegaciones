@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'inspector_screen.dart';
-import 'decodificador_screen.dart';
+import 'package:manejo_navegaciones/core/constants/app_routes.dart';
+import 'package:manejo_navegaciones/features/inspector/presentation/pages/inspector.page.dart';
+import 'package:manejo_navegaciones/features/decodificador/presentation/pages/decodificador.page.dart';
 
 class CentroComandoScreen extends StatefulWidget {
   const CentroComandoScreen({super.key});
@@ -10,7 +11,7 @@ class CentroComandoScreen extends StatefulWidget {
 }
 
 class _CentroComandoScreenState extends State<CentroComandoScreen> {
-  final String mensajeInterceptado = "UGxhdGFmb3JtYXMgbcOzdmlsZM=";
+  final String mensajeInterceptado = "UGxhdGFmb3JtYXMgbcOzdmlsZXM=";
   String mensajeTraducido = "A la espera de desencriptación...";
 
   @override
@@ -25,7 +26,7 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
           IconButton(
             icon: const Icon(Icons.menu_book),
             onPressed: () {
-              Navigator.pushNamed(context, '/manual');
+              Navigator.pushNamed(context, AppRoutes.criptografia);
             },
           ),
         ],
@@ -85,7 +86,7 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
             Container(
               padding: const EdgeInsets.all(15),
               decoration: BoxDecoration(
-                color: const Color(0xFF003B00).withOpacity(0.3),
+                color: const Color(0xFF003B00).withValues(alpha: 0.5),
                 border: Border.all(color: const Color(0xFF00FF41)),
               ),
               child: Text(
