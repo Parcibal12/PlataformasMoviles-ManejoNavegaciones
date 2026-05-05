@@ -16,10 +16,17 @@ class DecodificadorScreen extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.admin_panel_settings, size: 60, color: Color(0xFF00FF41)),
+              const Icon(
+                Icons.admin_panel_settings,
+                size: 60,
+                color: Color(0xFF00FF41),
+              ),
               const SizedBox(height: 20),
-              const Text('Sistema preparado para vulnerar la cadena usando librería dart:convert.', 
-                style: TextStyle(fontSize: 16, color: Color(0xFF00FF41)), textAlign: TextAlign.center),
+              const Text(
+                'Sistema preparado para vulnerar la cadena usando librería dart:convert.',
+                style: TextStyle(fontSize: 16, color: Color(0xFF00FF41)),
+                textAlign: TextAlign.center,
+              ),
               const SizedBox(height: 40),
 
               ElevatedButton.icon(
@@ -28,13 +35,16 @@ class DecodificadorScreen extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: const Color(0xFF003B00),
                   foregroundColor: const Color(0xFF00FF41),
-                  padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 20,
+                    vertical: 15,
+                  ),
                   side: const BorderSide(color: Color(0xFF00FF41)),
                 ),
                 onPressed: () {
                   List<int> bytesDecodificados = base64Decode(textoSecreto);
                   String textoLimpio = utf8.decode(bytesDecodificados);
-                  
+
                   Navigator.pop(context, ">> $textoLimpio");
                 },
               ),

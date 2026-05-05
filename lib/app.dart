@@ -12,10 +12,8 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Manejo Navegaciones',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
-      initialRoute: AppRoutes.home, 
+      theme: ThemeData(primarySwatch: Colors.blue),
+      initialRoute: AppRoutes.home,
       routes: {
         AppRoutes.home: (context) => const CentroComandoScreen(),
         AppRoutes.decodificador: (context) => const DecodificadorScreen(),
