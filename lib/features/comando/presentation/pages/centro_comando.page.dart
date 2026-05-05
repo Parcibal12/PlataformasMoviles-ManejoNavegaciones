@@ -17,14 +17,17 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('AppDesencriptación', style: TextStyle(fontWeight: FontWeight.bold)),
+        title: const Text(
+          'AppDesencriptación',
+          style: TextStyle(fontWeight: FontWeight.bold),
+        ),
         actions: [
           IconButton(
             icon: const Icon(Icons.menu_book),
             onPressed: () {
               Navigator.pushNamed(context, '/manual');
             },
-          )
+          ),
         ],
       ),
       body: Padding(
@@ -32,7 +35,10 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const Text("MENSAJE INCRIPTADO:", style: TextStyle(color: Color(0xFF00FF41))),
+            const Text(
+              "MENSAJE INCRIPTADO:",
+              style: TextStyle(color: Color(0xFF00FF41)),
+            ),
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(15),
@@ -42,7 +48,11 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
               ),
               child: Text(
                 mensajeInterceptado,
-                style: const TextStyle(color: Color(0xFF00FF41), fontSize: 18, letterSpacing: 2),
+                style: const TextStyle(
+                  color: Color(0xFF00FF41),
+                  fontSize: 18,
+                  letterSpacing: 2,
+                ),
                 textAlign: TextAlign.center,
               ),
             ),
@@ -59,14 +69,18 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
                 Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => InspectorScreen(cadenaRaw: mensajeInterceptado),
+                    builder: (context) =>
+                        InspectorScreen(cadenaRaw: mensajeInterceptado),
                   ),
                 );
               },
             ),
             const Spacer(),
 
-            const Text("SALIDA DEL SISTEMA:", style: TextStyle(color: Color(0xFF00FF41))),
+            const Text(
+              "SALIDA DEL SISTEMA:",
+              style: TextStyle(color: Color(0xFF00FF41)),
+            ),
             const SizedBox(height: 10),
             Container(
               padding: const EdgeInsets.all(15),
@@ -83,7 +97,10 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
 
             ElevatedButton.icon(
               icon: const Icon(Icons.lock_open),
-              label: const Text('Ejecutar decodificador', style: TextStyle(fontWeight: FontWeight.bold)),
+              label: const Text(
+                'Ejecutar decodificador',
+                style: TextStyle(fontWeight: FontWeight.bold),
+              ),
               style: ElevatedButton.styleFrom(
                 backgroundColor: const Color(0xFF00FF41),
                 foregroundColor: Colors.black,
@@ -93,7 +110,8 @@ class _CentroComandoScreenState extends State<CentroComandoScreen> {
                 final resultado = await Navigator.push(
                   context,
                   MaterialPageRoute(
-                    builder: (context) => DecodificadorScreen(textoSecreto: mensajeInterceptado),
+                    builder: (context) =>
+                        DecodificadorScreen(textoSecreto: mensajeInterceptado),
                   ),
                 );
 

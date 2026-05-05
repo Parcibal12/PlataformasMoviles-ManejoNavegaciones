@@ -15,11 +15,23 @@ class InspectorScreen extends StatelessWidget {
           children: [
             const Icon(Icons.memory, size: 80, color: Color(0xFF003B00)),
             const SizedBox(height: 20),
-            const Text("Tamaño del bloque:", style: TextStyle(color: Color(0xFF00FF41))),
-            Text("${cadenaRaw.length} bytes", style: const TextStyle(fontSize: 24, color: Colors.white)),
+            const Text(
+              "Tamaño del bloque:",
+              style: TextStyle(color: Color(0xFF00FF41)),
+            ),
+            Text(
+              "${cadenaRaw.length} bytes",
+              style: const TextStyle(fontSize: 24, color: Colors.white),
+            ),
             const SizedBox(height: 20),
-            const Text("Algoritmo:", style: TextStyle(color: Color(0xFF00FF41))),
-            const Text("Base64 estándar", style: TextStyle(fontSize: 24, color: Colors.white)),
+            const Text(
+              "Algoritmo:",
+              style: TextStyle(color: Color(0xFF00FF41)),
+            ),
+            const Text(
+              "Base64 estándar",
+              style: TextStyle(fontSize: 24, color: Colors.white),
+            ),
             const SizedBox(height: 40),
             OutlinedButton(
               onPressed: () => Navigator.pop(context),
@@ -28,7 +40,7 @@ class InspectorScreen extends StatelessWidget {
                 side: const BorderSide(color: Color(0xFF00FF41)),
               ),
               child: const Text('Desconectar'),
-            )
+            ),
           ],
         ),
       ),

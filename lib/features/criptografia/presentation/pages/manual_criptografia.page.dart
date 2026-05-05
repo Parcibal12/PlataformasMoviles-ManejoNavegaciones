@@ -10,7 +10,14 @@ class ManualCriptografiaScreen extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.all(20.0),
         children: [
-          const Text("PROTOCOLO BASE64", style: TextStyle(color: Color(0xFF00FF41), fontSize: 22, fontWeight: FontWeight.bold)),
+          const Text(
+            "PROTOCOLO BASE64",
+            style: TextStyle(
+              color: Color(0xFF00FF41),
+              fontSize: 22,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
           const SizedBox(height: 20),
           Container(
             padding: const EdgeInsets.all(15),
@@ -18,7 +25,11 @@ class ManualCriptografiaScreen extends StatelessWidget {
             child: const Text(
               "El esquema de codificación Base64 convierte datos binarios (como imágenes o archivos) en una cadena de texto ASCII estándar.\n\n"
               "En este sistema, utilizamos la librería nativa de Dart para procesar el string interceptado y pasarlo por un decodificador UTF-8 para recuperar los caracteres especiales y acentos exactos.",
-              style: TextStyle(color: Colors.white70, height: 1.6, fontSize: 16),
+              style: TextStyle(
+                color: Colors.white70,
+                height: 1.6,
+                fontSize: 16,
+              ),
             ),
           ),
         ],
